@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hari A R | Mechanical Engineering Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffffcc;
+      --primary: #1f4f7b;
+      --text-main: #222222;
+      --text-sub: #555555;
+      --border: #dde2ea;
+      --chip-bg: #e5edf7;
+      --pill-bg: #ffffffaa;
+      --shadow-soft: 0 2px 10px rgba(0,0,0,0.05);
+      --shadow-strong: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    body.dark {
+      --bg: #020617;
+      --card: #020617ee;
+      --primary: #60a5fa;
+      --text-main: #e5e7eb;
+      --text-sub: #9ca3af;
+      --border: #1f2937;
+      --chip-bg: #111827;
+      --pill-bg: #020617;
+      --shadow-soft: 0 2px 14px rgba(0,0,0,0.5);
+      --shadow-strong: 0 18px 40px rgba(0,0,0,0.8);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #e3f2ff, var(--bg) 45%, var(--bg) 90%);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .nav-links a {
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+      background: #e5edf7;
+      text-decoration: none;
+    }
+
+    body.dark .nav-links a:hover {
+      background: #020617;
+    }
+
+    .theme-toggle {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: var(--text-sub);
+    }
+
+    .theme-toggle:hover {
+      background: #e5edf7;
+    }
+
+    body.dark .theme-toggle:hover {
+      background: #020617;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 16px auto 40px;
+      padding: 0 16px 16px;
+    }
+
+    .hero {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      box-shadow: var(--shadow-strong);
+      margin-bottom: 20px;
+      backdrop-filter: blur(14px);
+      scroll-margin-top: 90px;
+    }
+
+    .hero-inner {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 2 1 260px;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .hero-photo {
+      flex: 0 0 230px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-photo img {
+      width: 230px;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.25);
+      border: 3px solid #ffffffdd;
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .hero h2 {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .hero .contact {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      text-align: left;
+    }
+
+    .hero .contact span {
+      display: inline-block;
+      margin-right: 10px;
+    }
+
+    .hero p {
+      margin-top: 10px;
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    .chip-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-start;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .btn-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+
+    .btn-primary span {
+      font-size: 0.9rem;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      text-decoration: none;
+    }
+
+    section {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px 14px 12px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(10px);
+      scroll-margin-top: 90px;
+    }
+
+    section h2 {
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    section hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .item {
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* === ACADEMICS === */
+    .academic-item {
+      margin-bottom: 10px;
+    }
+
+    .academic-header {
+      display: grid;
+      grid-template-columns: 1fr auto 80px; /* text | logo | year */
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .academic-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px; /* normal readable spacing */
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .academic-line {
+      font-size: 0.9rem;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .academic-line.institution {
+      color: var(--text-sub);
+      font-size: 0.88rem;
+    }
+
+    .academic-line.cgpa {
+      font-size: 0.88rem;
+    }
+
+    .academic-logo {
+      justify-self: center;
+      height: 80px;
+      object-fit: contain;
+      background: #ffffffee;
+      border-radius: 10px;
+      padding: 4px 8px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+      flex-shrink: 0;
+      margin-top: 0;   /* align to first line */
+      justify-self: center;
+    
+  transform: translateX(-40px);
+}
+
+    .academic-year {
+      margin-left: auto;
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      padding-top: 2px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      text-align: right;
+    }
+
+    /* === GENERAL TEXT / LISTS === */
+    .item-sub {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    ul.compact {
+      margin: 4px 0 0 16px;
+      padding: 0;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    ul.compact li {
+      margin-bottom: 3px;
+    }
+
+    .label {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* === SKILLS (Engineering section) === */
+    #skills .item {
+      margin-bottom: 6px;
+    }
+
+    #skills .item span,
+    #skills .item {
+      color: var(--text-main);
+    }
+
+    #skills .label {
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+      font-size: 0.8rem;
+    }
+
+    .pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--text-sub);
+    }
+
+    /* === GALLERY === */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .project-card {
+      background: #ffffffdd;
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    body.dark .project-card {
+      background: #020617;
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .project-card-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-top: 2px;
+      color: var(--text-main);
+    }
+
+    .project-card-text {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    @media (max-width: 640px) {
+      .academic-logo { transform: none; }
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .hero-inner {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+      }
+      .hero-photo {
+        justify-content: flex-start;
+      }
+      .hero .contact span {
+        display: block;
+        margin-bottom: 2px;
+      }
+      .academic-header {
+        grid-template-columns: 1fr;
+      }
+      .academic-logo {
+      justify-self: center;
+        justify-self: flex-start;
+        margin-top: 6px;
+      }
+      .academic-year {
+        margin-left: 0;
+        padding-top: 4px;
+        text-align: left;
+      }
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="nav-title">HARI A R</div>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#bio">Bio</a>
+          <a href="#academics">Academics</a>
+          <a href="#projects">Projects</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#skills">Skills</a>
+                    <a href="#contact">Contact</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle">🌙 Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page">
+    <div class="hero" id="bio">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Hari A R</h1>
+          <h2>Graduate Mechanical Engineer | Design · Simulation · Manufacturing</h2>
+          <div class="contact">
+            <span>Kerala, India</span>
+            <span><a href="tel:+918921824067">+91 89218 24067</a></span>
+            <span><a href="mailto:hariar.work@gmail.com">hariar.work@gmail.com</a></span>
+            <span><a href="https://linkedin.com/in/hariarwork" target="_blank" rel="noopener">linkedin.com/in/hariarwork</a></span>
+          </div>
+          <p>Final year B.Tech Mechanical Engineering student with a minor in Electrical and Electronics Engineering, with strong interests in design, simulation and manufacturing. Hands-on experience with go-kart design, Mars rover manipulators and hybrid wind turbines, using tools such as SolidWorks, ANSYS, MATLAB, ROS and CNC fabrication.</p><p>I am looking for graduate roles in oil and gas, aerospace, manufacturing or construction, where I can contribute to mechanical design, performance improvement, reliability and on‑site or project engineering in technically demanding environments.</p>
+          <div class="chip-row">
+            <span class="chip">Mechanical Design</span>
+            <span class="chip">CFD &amp; Simulation</span>
+            <span class="chip">Robotics &amp; Control</span>
+            <span class="chip">Manufacturing &amp; DFM</span>
+          </div>
+          <div class="btn-row">
+            <a class="btn-primary" href="Hari_A_R_Resume.pdf" download>
+              <span>⬇</span><span>Download Resume</span>
+            </a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="hari_profile.jpg" alt="Photo of Hari A R" />
+        </div>
+      </div>
+    </div>
+
+    <section id="academics">
+      <h2>Academic Qualifications</h2>
+      <hr />
+      <!-- B.Tech -->
+      <div class="item academic-item">
+        <div class="academic-header">
+          <div class="academic-main">
+            <div class="academic-line degree">
+              B.Tech in Mechanical Engineering (Minor in EEE)
+            </div>
+            <div class="academic-line institution">
+              Mar Athanasius College of Engineering (MACE), APJ Abdul Kalam Technological University
+            </div>
+            <div class="academic-line cgpa">
+              CGPA: 8.67 / 10
+            </div>
+          </div>
+          <img class="academic-logo" src="ktu_logo.png" alt="KTU logo" />
+          <div class="academic-year">2022 – 2026</div>
+        </div>
+      </div>
+
+      <!-- Senior Secondary only -->
+      <div class="item academic-item">
+        <div class="academic-header">
+          <div class="academic-main">
+            <div class="academic-line degree">
+              Senior Secondary (CBSE)
+            </div>
+            <div class="academic-line institution">
+              Divine International Public School, CBSE
+            </div>
+            <div class="academic-line cgpa">
+              CGPA: 8.90 / 10
+            </div>
+          </div>
+          <img class="academic-logo" src="divine_logo.png" alt="Divine school logo" />
+          <div class="academic-year">2020</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects &amp; Technical Work</h2>
+      <hr />
+      <div class="item">
+        <div class="item-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:600;">Omnidirectional Hybrid Vertical-Axis Wind Turbine</span>
+          <span style="color:var(--text-sub);">2025 – 2026</span>
+        </div>
+        <div class="item-sub">SolidWorks · ANSYS Fluent · MATLAB</div>
+        <ul class="compact">
+          <li>Designed a hybrid VAWT model and studied its performance for different wind directions.</li>
+          <li>Performed basic CFD simulations in ANSYS Fluent to compare candidate blade geometries.</li>
+          <li>Built a small 3D printed prototype and tested it under low-speed wind conditions.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:600;">Go-Kart Manufacturing &amp; Fabrication</span>
+          <span style="color:var(--text-sub);">2023–2026</span>
+        </div>
+        <div class="item-sub">Manufacturing · Fabrication · SolidWorks</div>
+        <ul class="compact">
+          <li>Built a competition-grade go-kart from raw materials, focusing on chassis fabrication, fixture setup and precision welding.</li>
+          <li>Led the manufacturing team on the shop floor, coordinating tasks, schedules and quality checks during each build.</li>
+          <li>Gained hands-on skills in welding, CNC machining, tolerance control and assembly inspection.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:600;">Mars Rover Dynamics and Manipulator Simulation</span>
+          <span style="color:var(--text-sub);">2024 – 2025</span>
+        </div>
+        <div class="item-sub">MATLAB · Gazebo · ROS</div>
+        <ul class="compact">
+          <li>Modelled Mars rover suspension and a 6-DOF robotic arm for exploration tasks.</li>
+          <li>Implemented inverse kinematics and trajectory control using MATLAB and ROS.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:600;">Biomimetic CFD Simulation — AMPHIFINBOT</span>
+          <span style="color:var(--text-sub);">2025</span>
+        </div>
+        <div class="item-sub">Creo Parametric · ANSYS Fluent · Biomimetic Design</div>
+        <ul class="compact">
+          <li>Designed the AMPHIFINBOT concept in Creo Parametric using undulating fin propulsion inspired by stingrays.</li>
+          <li>Conducted basic ANSYS Fluent analysis to study drag and lift for different fin motion conditions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="achievements">
+      <h2>Key Achievements</h2>
+      <hr />
+      <div class="item">
+        <div class="item-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:600;">CSIR-SERC Summer Internship — Wind Engineering Lab</span>
+          <span style="color:var(--text-sub);">May – Jul 2025</span>
+        </div>
+        <ul class="compact">
+          <li>Selected as one of a few students nationwide for an advanced R&amp;D internship.</li>
+          <li>Worked on wind-tunnel simulations of airfoils and 3D structures.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:600;">National Level Design Competitions</span>
+          <span style="color:var(--text-sub);">2022 – 2025</span>
+        </div>
+        <ul class="compact">
+          <li>AMPHIFINBOT (SAE India) — AIR 4 for biomimetic amphibious robot design.</li>
+          <li>Go-Kart Design Challenge 2024 (EV) — AIR 8 among 110 teams.</li>
+          <li>Formula-Kart Design Challenge 2023 — Runner-up (AIR 2).</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:600;">Sponsorship and Team Management</span>
+          <span style="color:var(--text-sub);">2023 – 2025</span>
+        </div>
+        <ul class="compact">
+          <li>Raised INR 1,17,000+ in sponsorships for SAE MACE teams and events.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Engineering Skills</h2>
+      <hr />
+      <div class="item">
+        <span class="label">CAD:</span> Creo Parametric, SolidWorks, AutoCAD
+      </div>
+      <div class="item">
+        <span class="label">Simulation:</span> ANSYS Fluent, ANSYS Structural, MATLAB, Simulink
+      </div>
+      <div class="item">
+        <span class="label">Robotics &amp; Control:</span> Gazebo, ROS, MoveIt, basic Python &amp; C++
+      </div>
+      <div class="item">
+        <span class="label">Manufacturing &amp; Fabrication:</span> CNC machining, DFM, tolerance analysis, 3D printing, welding
+      </div>
+      <div class="item">
+        <span class="label">Soft Skills:</span> Team leadership, communication, sponsorship outreach, event coordination
+      </div>
+      <div class="pill-row">
+        <div class="pill">CFD</div>
+        <div class="pill">Multibody Dynamics</div>
+        <div class="pill">Prototype Development</div>
+        <div class="pill">Electric Powertrain</div>
+      </div>
+    </section>
+
+    
+
+    <section id="contact">
+      <h2>Contact &amp; Links</h2>
+      <hr />
+      <p class="para">
+        If you would like to discuss opportunities, projects, or collaborations, feel free to reach out.
+      </p>
+      <ul class="compact">
+        <li><span class="label">Email:</span> <a href="mailto:hariar.work@gmail.com">hariar.work@gmail.com</a></li>
+        <li><span class="label">Phone:</span> <a href="tel:+918921824067">+91 89218 24067</a></li>
+        <li><span class="label">LinkedIn:</span> <a href="https://linkedin.com/in/hariarwork" target="_blank" rel="noopener">linkedin.com/in/hariarwork</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      &copy; 2025 — Hari A R. Simple personal portfolio inspired by academic profile pages.
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      const toggle = document.getElementById('theme-toggle');
+      const body = document.body;
+
+      function setTheme(mode) {
+        if (mode === 'dark') {
+          body.classList.add('dark');
+          toggle.textContent = '☀ Light mode';
+        } else {
+          body.classList.remove('dark');
+          toggle.textContent = '🌙 Dark mode';
+        }
+      }
+
+      const saved = window.localStorage.getItem('hari-theme');
+      if (saved === 'dark' || saved === 'light') {
+        setTheme(saved);
+      }
+
+      toggle.addEventListener('click', function() {
+        const isDark = body.classList.contains('dark');
+        const next = isDark ? 'light' : 'dark';
+        setTheme(next);
+        window.localStorage.setItem('hari-theme', next);
+      });
+    })();
+  </script>
+</body>
+</html>
